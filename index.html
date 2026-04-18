@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Launcher</title>
+    <script>
+        async function fetchGames() {
+            const response = await fetch('games.json');
+            const games = await response.json();
+            const gamesList = document.getElementById('games-list');
+            games.forEach(game => {
+                const li = document.createElement('li');
+                li.textContent = game.name;
+                gamesList.appendChild(li);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', fetchGames);
+    </script>
+</head>
+<body>
+    <h1>Games</h1>
+    <ul id="games-list">
+        <!-- Games will be populated here -->
+    </ul>
+</body>
+</html>
